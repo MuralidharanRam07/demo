@@ -2,6 +2,8 @@ package com.example.SpringSecurity.controller;
 
 import com.example.SpringSecurity.model.Student;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,8 +18,8 @@ import java.util.List;
 public class StudentController {
     List<Student> students = new ArrayList<>(
             Arrays.asList(
-                    new Student(01, "Murali", "Cloud"),
-                    new Student(02, "Sankar", "Spring")
+                    new Student(1, "Murali", "Cloud"),
+                    new Student(2, "Sankar", "Spring")
             )
     );
 
@@ -30,8 +32,10 @@ public class StudentController {
      return (CsrfToken) request.getAttribute("_csrf");
     }
     @PostMapping("/Students")
-    public void addStudent(@RequestBody Student student){
+    public ResponseEntity<String> addStudent(@RequestBody Student student) {
      students.add(student);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("Student " + student.getName() +" added successfully!");
     }
 
     }

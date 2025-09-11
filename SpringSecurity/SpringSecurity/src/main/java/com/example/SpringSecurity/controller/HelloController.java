@@ -20,5 +20,9 @@ public class HelloController {
     {
         return "We Are All Ways Excellent "+request.getSession().getId();
     }
+      @GetMapping("/public/demo")
+    public String demo(){
+        return "Public page demo code";
+    }
 
 }
